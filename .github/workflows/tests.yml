@@ -17,11 +17,11 @@ jobs:
       QT_QPA_PLATFORM: offscreen
       QSG_RHI_BACKEND: software
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: "20"
       - name: Packages
@@ -34,6 +34,11 @@ jobs:
         run: git clone --depth 1 https://github.com/openmap-world/openmap /tmp/openmap
       - name: Build a map to test against
         run: python -c "import sys; sys.path.insert(0, 'app'); from tabaf import build; build.build('$OPENMAP', '$TABAF_DATA', 'app')"
+      - name: A saved game and made-up ground to test against
+        run: |
+          python tests/make_preview_state.py
+          python tests/make_preview_terrain.py
+          python tests/make_preview_state.py
       - name: The addon, in a stubbed WoW
         run: python tests/test_addon.py
       - name: Routes
@@ -50,7 +55,6 @@ jobs:
         run: |
           python tests/test_niri.py
           python tests/test_windows.py
-          python tests/make_preview_state.py
           python tests/test_winapp.py /tmp/shots
       - name: The Windows installer parses
         shell: pwsh
@@ -64,7 +68,7 @@ jobs:
         run: python tests/test_install.py
       - name: The map's look (screenshots)
         run: python tests/harness.py /tmp/shots world,route,groundroute,danger,progress,pins,setup,nomap,livehint
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with:
           name: screenshots
