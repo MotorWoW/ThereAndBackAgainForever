@@ -2,8 +2,8 @@
 
 <h1 align="center">There and Back Again Forever</h1>
 
-<p align="center"><b>A desktop map for WoW Forever: what you've explored, what's left, and the quickest way round it.</b><br>
-For Linux and Windows, on a second screen beside the game, with a small addon in game.</p>
+<p align="center"><b>A desktop map application for WoW Forever.</b><br>
+For Linux and Windows, have a detailed working game map open on another monitor.</p>
 
 <p align="center">
 <a href="https://github.com/MotorWoW/ThereAndBackAgainForever/releases/latest">Download</a> ·
@@ -16,22 +16,18 @@ For Linux and Windows, on a second screen beside the game, with a small addon in
 
 ## What it does
 
-- **OpenMap's world map, in a window of its own.** The stitched world, the zone maps, the sea and the
-  "darken unexplored" shading, read from your own copy of [OpenMap](https://github.com/openmap-world/openmap),
-  with the game's own minimap blended in up close.
+- **OpenMap's world map on your desktop.** The world and zone maps updated from your own copy of [OpenMap](https://github.com/openmap-world/openmap), populated with your character's data.
 - **What each of your characters has explored**, and every place still left for the Explorer
   achievements, zone by zone, with a progress list sorted by what's nearest to done.
-- **Routes through everything you tick**: the quickest order, traced over the real ground (round
+- **Routes through everything you tick**: the quickest order, traced over the real ground (around
   mountains and cliffs, over bridges, through caves), with flight paths, boats and zeppelins where
-  they're quicker, your hearthstone, and your mount's real speed. Every stop gets a time.
+  they're quicker, your hearthstone factored, and your mount's real speed. Every stop gets a timer.
 - **Back to the game in one paste.** Copy the route, type `/there` in game and press Ctrl+V. TomTom's
   arrow then leads you round what's in the way, stop by stop, and moves on by itself as you explore.
 - **Search, pins, danger by level** (each zone tinted against your level, the way the game colours
   quests), and the dungeon and raid entrances.
 - **Live position** and **pins in game**, if you want them: both off by default, each behind a
   disclaimer in game (see [Is it allowed?](#is-it-allowed)).
-- **No terminal after install.** The map's Setup tab sets it up, rebuilds it, checks it, and sets a
-  key that shows or hides the map from anywhere. The map rebuilds itself when OpenMap updates.
 
 | | |
 |:---:|:---:|
@@ -42,7 +38,7 @@ For Linux and Windows, on a second screen beside the game, with a small addon in
 
 ## Get it
 
-There are two halves, and you want both:
+There are two halves, and you need both:
 
 - **The desktop map** (this repository): download it from
   [Releases](https://github.com/MotorWoW/ThereAndBackAgainForever/releases/latest).
@@ -83,8 +79,7 @@ Two optional features are **grey areas** with Blizzard, and both are **off unles
 in game, after a box explains the risk and you tick *I understand and accept the risk*:
 
 - **Live position** has the addon draw a small strip of coloured squares at the corner of the screen,
-  which the map reads off the screen. It doesn't touch the game, but reading the screen is what
-  "pixel bots" do, and Blizzard has never said whether this counts.
+  which the map reads off the screen. It doesn't touch or modify the game, it simply converts your TomTom coordinates for the desktop app but reading the screen is what "pixel bots" do, and Blizzard has never said whether this counts.
 - **Pins in game** has the map write your pins into the addon's folder for it to load, the way the
   TSM and Raider.IO apps update their addons. Blizzard has never said it's allowed either.
 
