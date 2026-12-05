@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- There and Back Again Forever: the Loop Road. A road in a figure of eight, round a mountain
+     (there) and a home in a hill (back again), forever. Plain SVG for any icon renderer: no <use>,
+     clip paths or filters. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <title>There and Back Again Forever</title>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff1c0"/>
+      <stop offset="0.28" stop-color="#e0b25a"/>
+      <stop offset="0.58" stop-color="#7d5018"/>
+      <stop offset="0.82" stop-color="#f0cc78"/>
+      <stop offset="1" stop-color="#5e3d10"/>
+    </linearGradient>
+    <radialGradient id="field" cx="0.45" cy="0.42" r="0.75">
+      <stop offset="0" stop-color="#4c7a4f"/>
+      <stop offset="0.6" stop-color="#2f5537"/>
+      <stop offset="1" stop-color="#1a3322"/>
+    </radialGradient>
+    <radialGradient id="tree" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#3f6b3e"/>
+      <stop offset="1" stop-color="#14291a"/>
+    </radialGradient>
+  </defs>
+
+  <!-- the gilded frame -->
+  <rect x="4" y="4" width="392" height="392" rx="44" fill="#120c06"/>
+  <rect x="8" y="8" width="384" height="384" rx="40" fill="url(#gold)"/>
+  <rect x="14" y="14" width="372" height="372" rx="35" fill="none" stroke="#fff0c0" stroke-width="1.5" opacity="0.45"/>
+  <rect x="25" y="25" width="350" height="350" rx="27" fill="#241606"/>
+
+  <!-- the country -->
+  <rect x="30" y="30" width="340" height="340" rx="23" fill="url(#field)"/>
+  <g fill="url(#tree)" stroke="#0f1f14" stroke-width="2">
+    <circle cx="58" cy="70" r="26"/><circle cx="92" cy="52" r="20"/><circle cx="50" cy="112" r="18"/>
+    <circle cx="342" cy="330" r="26"/><circle cx="308" cy="348" r="20"/><circle cx="350" cy="290" r="18"/>
+    <circle cx="56" cy="338" r="22"/><circle cx="344" cy="64" r="22"/>
+  </g>
+
+  <!-- the road: there, and back again, forever -->
+  <path d="M200,338 C 96,338 104,252 200,200 C 296,148 304,62 200,62 C 104,62 96,148 200,200 C 296,252 304,338 200,338" fill="none" stroke="#4a3312" stroke-width="42" stroke-linecap="round"/>
+  <path d="M200,338 C 96,338 104,252 200,200 C 296,148 304,62 200,62 C 104,62 96,148 200,200 C 296,252 304,338 200,338" fill="none" stroke="#e9d6a6" stroke-width="31" stroke-linecap="round"/>
+  <path d="M200,338 C 96,338 104,252 200,200 C 296,148 304,62 200,62 C 104,62 96,148 200,200 C 296,252 304,338 200,338" fill="none" stroke="#8b2a17" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 12"/>
+
+  <!-- there: the mountain -->
+  <path d="M166,164 L200,104 L234,164 Z" fill="#8f9a9b" stroke="#22292b" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M200,104 L234,164 L211,164 Z" fill="#2c3335" opacity="0.45"/>
+  <path d="M200,104 L187,126 L195,123 L200,131 L206,122 L214,126 Z" fill="#ffffff" stroke="#22292b" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- back again: home, dug into a grassy hill -->
+  <path d="M208,256 v-17 h10 v19" fill="#8f9a9b" stroke="#22292b" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M213,234 c -4,-3 4,-6 0,-9" fill="none" stroke="#e9efe6" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+  <path d="M148,306 C 152,266 178,248 200,248 C 222,248 248,266 252,306 Z" fill="#6aa257" stroke="#1d3a22" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M162,280 C 170,262 184,255 198,254" fill="none" stroke="#9fd07f" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  <path d="M190,306 L210,306 L216,318 L184,318 Z" fill="#e9d6a6"/>
+  <circle cx="200" cy="288" r="18" fill="#e9d6a6" stroke="#3a1a0c" stroke-width="4"/>
+  <circle cx="200" cy="288" r="12.5" fill="#b5521f" stroke="#3a1a0c" stroke-width="3"/>
+  <path d="M193,277.5 v21 M200,275.5 v25 M207,277.5 v21" stroke="#7a3412" stroke-width="1.6" opacity="0.8"/>
+  <circle cx="206" cy="291" r="2.2" fill="#ffd88a"/>
+  <circle cx="172" cy="290" r="7" fill="#ffcf6a" stroke="#3a1a0c" stroke-width="3"/>
+  <circle cx="228" cy="290" r="7" fill="#ffcf6a" stroke="#3a1a0c" stroke-width="3"/>
+  <path d="M165,290 h14 M221,290 h14" stroke="#3a1a0c" stroke-width="1.6"/>
+  <g fill="#ffe28a"><circle cx="160" cy="300" r="2.2"/><circle cx="242" cy="298" r="2.2"/><circle cx="186" cy="262" r="1.8"/><circle cx="219" cy="266" r="1.8"/></g>
+
+  <rect x="30" y="30" width="340" height="340" rx="23" fill="none" stroke="#120c06" stroke-width="3"/>
+</svg>

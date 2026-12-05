@@ -1,0 +1,15 @@
+## Interface: 16001
+## Title: |cffe6b85cThere and Back Again|r Forever
+## Notes: The in-game half of There and Back Again Forever, a desktop map for WoW Forever: saves your explored areas for the map and follows its routes with TomTom. /there
+## Author: MotorWoW
+## Version: 1.9.0
+## X-License: GPL-3.0
+## X-Website: https://github.com/MotorWoW/ThereAndBackAgainForever
+## SavedVariables: TabafDB
+## OptionalDeps: TomTom, OpenMap
+## IconTexture: Interface\AddOns\ThereAndBackAgainForever\icon
+## AddonCompartmentFunc: ThereAndBackAgainForever_OnCompartmentClick
+
+Targets.lua
+Pins.lua
+ThereAndBackAgainForever.lua

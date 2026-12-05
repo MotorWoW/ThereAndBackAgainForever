@@ -1,0 +1,1 @@
+The in-game half of a desktop map for WoW Forever: records what you explore and follows the map's routes with TomTom's arrow.

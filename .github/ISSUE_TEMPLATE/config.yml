@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: The wiki (install, using the map, when something's off)
+    url: https://github.com/MotorWoW/ThereAndBackAgainForever/wiki
+    about: Most questions are answered there.

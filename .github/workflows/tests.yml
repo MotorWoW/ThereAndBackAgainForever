@@ -1,0 +1,72 @@
+# Every push and pull request: the whole test suite, on Linux (the Windows parts run emulated there).
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TABAF_DATA: /tmp/wf-data
+      OPENMAP: /tmp/openmap/OpenMap
+      QT_QPA_PLATFORM: offscreen
+      QSG_RHI_BACKEND: software
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3 libglib2.0-0
+          python -m pip install --upgrade pip
+          pip install numpy scipy pillow lupa PySide6-Essentials
+      - name: OpenMap (the map's art and data come from it; MIT)
+        run: git clone --depth 1 https://github.com/openmap-world/openmap /tmp/openmap
+      - name: Build a map to test against
+        run: python -c "import sys; sys.path.insert(0, 'app'); from tabaf import build; build.build('$OPENMAP', '$TABAF_DATA', 'app')"
+      - name: The addon, in a stubbed WoW
+        run: python tests/test_addon.py
+      - name: Routes
+        run: |
+          node tests/test_route.js
+          python tests/test_router.py
+      - name: Live position, pins, upgrades, the minimap
+        run: |
+          python tests/test_live.py
+          python tests/test_pins.py
+          python tests/test_upgrade.py
+          python tests/test_minimap.py
+      - name: niri's key, Windows (emulated), the Windows map program
+        run: |
+          python tests/test_niri.py
+          python tests/test_windows.py
+          python tests/make_preview_state.py
+          python tests/test_winapp.py /tmp/shots
+      - name: The Windows installer parses
+        shell: pwsh
+        run: |
+          foreach ($f in Get-ChildItem windows/*.ps1) {
+            $t = $null; $e = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($f.FullName, [ref]$t, [ref]$e) | Out-Null
+            if ($e.Count) { $e | ForEach-Object { Write-Error "$($f.Name):$($_.Extent.StartLineNumber): $($_.Message)" }; exit 1 }
+          }
+      - name: install.sh into a stand-in home
+        run: python tests/test_install.py
+      - name: The map's look (screenshots)
+        run: python tests/harness.py /tmp/shots world,route,groundroute,danger,progress,pins,setup,nomap,livehint
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: /tmp/shots/*.png
+          if-no-files-found: ignore
