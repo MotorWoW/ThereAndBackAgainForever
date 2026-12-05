@@ -21,7 +21,7 @@ For Linux and Windows, have a detailed working game map open on another monitor.
   achievements, zone by zone, with a progress list sorted by what's nearest to done.
 - **Routes through everything you tick**: the quickest order, traced over the real ground (around
   mountains and cliffs, over bridges, through caves), with flight paths, boats and zeppelins where
-  they're quicker, your hearthstone factored, and your mount's real speed. Every stop gets a timer.
+  they're quicker, your hearthstone factored, and your mount's real speed. Every stop gets a time estimate.
 - **Back to the game in one paste.** Copy the route, type `/there` in game and press Ctrl+V. TomTom's
   arrow then leads you round what's in the way, stop by stop, and moves on by itself as you explore.
 - **Search, pins, danger by level** (each zone tinted against your level, the way the game colours
@@ -79,7 +79,7 @@ Two optional features are **grey areas** with Blizzard, and both are **off unles
 in game, after a box explains the risk and you tick *I understand and accept the risk*:
 
 - **Live position** has the addon draw a small strip of coloured squares at the corner of the screen,
-  which the map reads off the screen. It doesn't touch or modify the game, it simply converts your TomTom coordinates for the desktop app but reading the screen is what "pixel bots" do, and Blizzard has never said whether this counts.
+  which the map reads off the screen. It doesn't touch or modify the game, it simply converts your in game coordinates for the desktop app, but reading the screen is what "pixel bots" do, and Blizzard has never said whether this counts.
 - **Pins in game** has the map write your pins into the addon's folder for it to load, the way the
   TSM and Raider.IO apps update their addons. Blizzard has never said it's allowed either.
 
